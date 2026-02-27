@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>InterWorks</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Jost:wght@200;300;400&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --c1: #e8d5c4;
+      --c2: #d4c5e2;
+      --c3: #b8d4e8;
+      --c4: #c4e8d5;
+      --c5: #e8c4d4;
+      --c6: #d4e8c4;
+    }
+
+    html, body {
+      width: 100%; height: 100%;
+      overflow: hidden;
+    }
+
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Jost', sans-serif;
+      background: #f0ebe4;
+      position: relative;
+    }
+
+    /* Animated gradient orbs */
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.55;
+      animation: drift linear infinite;
+      pointer-events: none;
+    }
+
+    .orb-1 {
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, var(--c2), transparent 70%);
+      top: -150px; left: -150px;
+      animation-duration: 18s;
+      animation-name: drift1;
+    }
+    .orb-2 {
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, var(--c3), transparent 70%);
+      top: 40%; right: -100px;
+      animation-duration: 22s;
+      animation-name: drift2;
+    }
+    .orb-3 {
+      width: 450px; height: 450px;
+      background: radial-gradient(circle, var(--c5), transparent 70%);
+      bottom: -100px; left: 20%;
+      animation-duration: 20s;
+      animation-name: drift3;
+    }
+    .orb-4 {
+      width: 350px; height: 350px;
+      background: radial-gradient(circle, var(--c4), transparent 70%);
+      top: 10%; right: 30%;
+      animation-duration: 25s;
+      animation-name: drift4;
+    }
+    .orb-5 {
+      width: 300px; height: 300px;
+      background: radial-gradient(circle, var(--c6), transparent 70%);
+      bottom: 20%; left: -50px;
+      animation-duration: 19s;
+      animation-name: drift5;
+    }
+
+    @keyframes drift1 {
+      0%   { transform: translate(0, 0) scale(1); }
+      33%  { transform: translate(120px, 80px) scale(1.1); }
+      66%  { transform: translate(60px, 160px) scale(0.95); }
+      100% { transform: translate(0, 0) scale(1); }
+    }
+    @keyframes drift2 {
+      0%   { transform: translate(0, 0) scale(1); }
+      33%  { transform: translate(-100px, 60px) scale(1.05); }
+      66%  { transform: translate(-60px, -120px) scale(1.1); }
+      100% { transform: translate(0, 0) scale(1); }
+    }
+    @keyframes drift3 {
+      0%   { transform: translate(0, 0) scale(1); }
+      50%  { transform: translate(80px, -80px) scale(1.08); }
+      100% { transform: translate(0, 0) scale(1); }
+    }
+    @keyframes drift4 {
+      0%   { transform: translate(0, 0) scale(1); }
+      40%  { transform: translate(-70px, 90px) scale(1.12); }
+      80%  { transform: translate(50px, 40px) scale(0.92); }
+      100% { transform: translate(0, 0) scale(1); }
+    }
+    @keyframes drift5 {
+      0%   { transform: translate(0, 0) scale(1); }
+      35%  { transform: translate(100px, -60px) scale(1.06); }
+      70%  { transform: translate(40px, -120px) scale(0.97); }
+      100% { transform: translate(0, 0) scale(1); }
+    }
+
+    /* Subtle grain overlay */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+      opacity: 0.03;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    /* Card */
+    .card {
+      position: relative;
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2.8rem;
+      padding: 5rem 6rem;
+      background: rgba(255, 253, 250, 0.45);
+      backdrop-filter: blur(32px) saturate(1.4);
+      -webkit-backdrop-filter: blur(32px) saturate(1.4);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      border-radius: 2px;
+      box-shadow:
+        0 4px 24px rgba(180, 160, 140, 0.12),
+        0 1px 2px rgba(255,255,255,0.8) inset;
+      animation: fadeUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .logo-wrap {
+      animation: fadeUp 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+    }
+
+    .logo-wrap img {
+      width: 280px;
+      height: auto;
+      display: block;
+      filter: drop-shadow(0 2px 12px rgba(100, 80, 60, 0.1));
+    }
+
+    /* Thin decorative rule */
+    .rule {
+      width: 60px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(160,130,100,0.4), transparent);
+      animation: fadeUp 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.25s both;
+    }
+
+    .tagline {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      letter-spacing: 0.04em;
+      color: #5a4a3a;
+      text-align: center;
+      line-height: 1.4;
+      animation: fadeUp 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.35s both;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background orbs -->
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <div class="orb orb-4"></div>
+  <div class="orb orb-5"></div>
+
+  <!-- Main card -->
+  <div class="card">
+    <div class="logo-wrap">
+      <img
+        src="https://interworks.com/wp-content/themes/interworks/assets/img/logo.svg"
+        alt="InterWorks, Inc."
+        onerror="this.style.display='none'; document.getElementById('logo-fallback').style.display='block';"
+      />
+      <!-- Fallback text logo if image doesn't load -->
+      <div id="logo-fallback" style="display:none; font-family:'Cormorant Garamond',serif; font-size:2.8rem; font-weight:600; color:#3a2e24; letter-spacing:0.08em;">
+        InterWorks
+      </div>
+    </div>
+    <div class="rule"></div>
+    <p class="tagline">This tunnel be tunneling!</p>
+  </div>
+
+</body>
+</html>
